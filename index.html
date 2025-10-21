@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CIEBTEC — Comunicação Escolar</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo-wrap" aria-hidden="true">
+        <svg width="56" height="56" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img">
+          <rect width="64" height="64" rx="10" fill="#0b63d6"></rect>
+          <path d="M16 40 L32 20 L48 40 Z" fill="#fff"></path>
+          <rect x="20" y="42" width="24" height="4" fill="#fff" rx="2"></rect>
+        </svg>
+      </div>
+      <div>
+        <h1>CIEBTEC</h1>
+        <p class="subtitle">Comunicação Escolar — Avisos, eventos e participação</p>
+      </div>
+      <div class="header-actions">
+        <button id="btn-login-toggle" class="btn btn-outline">Painel do Professor</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="main-nav">
+    <a href="#avisos">Avisos</a>
+    <a href="#eventos">Eventos</a>
+    <a href="#recados">Recados</a>
+    <a href="#contato">Contato</a>
+    <a href="#comentarios-gerais">Comentários Gerais</a>
+  </nav>
+
+  <main class="container">
+    <!-- Seções principais -->
+    <section id="avisos" class="card-section">
+      <h2>Avisos Importantes</h2>
+      <div id="lista-avisos" class="lista-publicacoes"></div>
+    </section>
+
+    <section id="eventos" class="card-section">
+      <h2>Próximos Eventos</h2>
+      <div id="lista-eventos" class="lista-publicacoes"></div>
+    </section>
+
+    <section id="recados" class="card-section">
+      <h2>Recados da Direção</h2>
+      <div id="lista-recados" class="lista-publicacoes"></div>
+    </section>
+
+    <section id="contato" class="card-section">
+      <h2>Entre em Contato</h2>
+      <p>📍 Rua das Flores, 123 – Centro</p>
+      <p>📞 (11) 9999-0000</p>
+      <p>📧 contato@ciebtec.edu.br</p>
+    </section>
+
+    <!-- Comentários Gerais -->
+    <section id="comentarios-gerais" class="card-section">
+      <h2>Comentários Gerais</h2>
+      <div id="lista-geral" class="lista-publicacoes"></div>
+      <div class="form-comentario">
+        <input id="nome-geral" placeholder="Seu nome (ou Anônimo)" />
+        <textarea id="texto-geral" placeholder="Escreva um comentário geral..."></textarea>
+        <button id="btn-enviar-geral" class="btn">Enviar</button>
+      </div>
+    </section>
+
+    <!-- Painel / Login (toggle) -->
+    <aside id="painel-lateral" class="panel" aria-hidden="true">
+      <div id="painel-login">
+        <h3>Acesso Restrito — Professores</h3>
+        <label>Usuário</label>
+        <input id="usuario" type="text" placeholder="Usuário" />
+        <label>Senha</label>
+        <input id="senha" type="password" placeholder="Senha" />
+        <div class="row">
+          <button id="entrar" class="btn">Entrar</button>
+          <button id="fechar-painel" class="btn btn-ghost">Fechar</button>
+        </div>
+        <p id="erro-login" class="erro" style="display:none">Usuário ou senha incorretos.</p>
+      </div>
+
+      <div id="painel-professor" style="display:none;">
+        <h3>Painel do Professor</h3>
+        <form id="form-publicacao" class="form">
+          <label>Categoria</label>
+          <select id="tipo" required>
+            <option value="avisos">Avisos</option>
+            <option value="eventos">Eventos</option>
+            <option value="recados">Recados</option>
+          </select>
+
+          <label>Título</label>
+          <input id="titulo" type="text" required />
+
+          <label>Data (opcional)</label>
+          <input id="data" type="text" placeholder="Ex: 25 de outubro de 2025" />
+
+          <label>Descrição</label>
+          <textarea id="descricao" rows="3" required></textarea>
+
+          <div class="row">
+            <button type="submit" class="btn">Adicionar</button>
+            <button type="button" id="btn-logout" class="btn btn-danger">Sair</button>
+          </div>
+          <p class="info">Usuário padrão: <strong>professor</strong> | Senha: <strong>12345</strong></p>
+        </form>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div>© <span id="ano"></span> CIEBTEC — Todos os direitos reservados.</div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
